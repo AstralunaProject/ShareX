@@ -368,10 +368,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
             }
 
             using SKBitmap output = ImageResizerService.Resize(source, width, height, mode);
-            string sourceName = Path.GetFileNameWithoutExtension(filePath);
-            string outputPath = Path.Combine(outputFolderPath,
-                outputFileName.Replace("$filename", sourceName, StringComparison.Ordinal));
-            outputPath = Path.ChangeExtension(outputPath, extension);
+            string outputPath = OutputFileNameHelper.GetOutputFilePath(outputFolderPath, outputFileName, filePath, extension);
             ImageResizerService.Save(output, outputPath, format, quality, backgroundColor);
             outputFiles.Add(outputPath);
         }

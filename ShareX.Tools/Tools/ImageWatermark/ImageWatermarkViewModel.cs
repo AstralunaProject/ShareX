@@ -449,10 +449,7 @@ public sealed partial class ImageWatermarkViewModel : ViewModelBase, IDisposable
             }
 
             using SKBitmap output = ImageWatermarkService.Apply(source, watermarkImage, options);
-            string sourceName = Path.GetFileNameWithoutExtension(filePath);
-            string outputPath = Path.Combine(outputFolderPath,
-                outputFileName.Replace("$filename", sourceName, StringComparison.Ordinal));
-            outputPath = Path.ChangeExtension(outputPath, extension);
+            string outputPath = OutputFileNameHelper.GetOutputFilePath(outputFolderPath, outputFileName, filePath, extension);
             ImageWatermarkService.Save(output, outputPath, format, quality, backgroundColor);
             outputFiles.Add(outputPath);
         }
